@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse — Дедлайн-радар группы ИСиТ 607-51</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Верхний навбар -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="brand">
+        <span class="logo">StudyPulse</span>
+        <span class="group-badge">| Дедлайн-радар группы ИСиТ 607-51</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="dashboard">Дашборд</button>
+        <button class="nav-tab" data-view="calendar">Календарь недели</button>
+        <button class="nav-tab" data-view="stats">Статистика</button>
+      </nav>
+    </div>
+    <button class="btn-primary" id="openModalBtn">+ Добавить задачу</button>
+  </header>
+
+  <main class="container">
+    <!-- ЭКРАН 1: ДАШБОРД ДЕДЛАЙНОВ -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="toolbar">
+        <div class="filters">
+          <span class="filters-label">Фильтры:</span>
+          <button class="filter-btn active" data-filter="all">Все задачи (<span id="count-all">0</span>)</button>
+          <button class="filter-btn" data-filter="active">В работе (<span id="count-active">0</span>)</button>
+          <button class="filter-btn urgent-filter" data-filter="urgent">Срочно &lt;48ч (<span id="count-urgent">0</span>)</button>
+          <button class="filter-btn" data-filter="done">Выполнено (<span id="count-done">0</span>)</button>
+        </div>
+        <div class="session-countdown" id="sessionCountdown">До сессии: 14 дн. 08 ч.</div>
+      </div>
+
+      <!-- Сетка карточек задач -->
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- ЭКРАН 2: КАЛЕНДАРЬ НЕДЕЛИ -->
+    <section id="view-calendar" class="view-section">
+      <div class="section-header">
+        <h2>Расписание и дедлайны группы ИСиТ 607-51: 14 – 20 декабря 2026</h2>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- ЭКРАН 3: СТАТИСТИКА ГРУППЫ -->
+    <section id="view-stats" class="view-section">
+      <div class="section-header">
+        <h2>Сводка успеваемости и прогресс по дедлайнам (гр. ИСиТ 607-51)</h2>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО: НОВАЯ ЗАДАЧА / ДЕДЛАЙН -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modalTitle">Новая задача / дедлайн</h3>
+        <button class="modal-close" id="closeModalBtn" title="Закрыть">✕</button>
+      </div>
+      <form id="taskForm" class="modal-form">
+        <input type="hidden" id="taskId" />
+
+        <div class="form-group">
+          <label for="taskSubject">Предмет *</label>
+          <input type="text" id="taskSubject" placeholder="Например: Веб-программирование" required />
+        </div>
+
+        <div class="form-group">
+          <label for="taskTitle">Название работы *</label>
+          <input type="text" id="taskTitle" placeholder="Например: Лабораторная работа №5 (REST API)" required />
+        </div>
+
+        <div class="form-group">
+          <label for="taskDesc">Краткое описание</label>
+          <input type="text" id="taskDesc" placeholder="Что нужно сделать и сдать..." />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDeadline">Дата и время сдачи *</label>
+            <input type="datetime-local" id="taskDeadline" required />
+          </div>
+          <div class="form-group">
+            <label for="taskStatus">Статус</label>
+            <select id="taskStatus">
+              <option value="active">В работе</option>
+              <option value="pending">Ожидает</option>
+              <option value="done">Выполнено</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskLink">Ссылка на методичку / репозиторий</label>
+          <input type="url" id="taskLink" placeholder="https://github.com/isit607-51/studypulse" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Отмена</button>
+          <button type="submit" class="btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
